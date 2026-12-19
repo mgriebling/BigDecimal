@@ -1177,6 +1177,18 @@ extension BigDecimal {
         return (x < y ? x : y)
     }
 
+    /// Hashes the numeric value so that values that compare equal (such as
+    /// `1.0` and `1.00`) produce the same hash.
+    public func hash(into hasher: inout Hasher) {
+        if isNaN || isInfinite {
+            hasher.combine(special)
+        } else {
+            let t = trim
+            hasher.combine(t.digits)
+            hasher.combine(t.exponent)
+        }
+    }
+
     /// Equal
     ///
     /// - Parameters:
