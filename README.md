@@ -4,10 +4,31 @@
 
 # BigDecimal
 
-The BigDecimal package provides arbitrary-precision (with an adjustable upper
+The *BigDecimal* package provides arbitrary-precision (with an adjustable upper
 limit for performance) and fixed-precision decimal arithmetic in Swift.
 
-Its functionality falls in the following categories:
+**NEW**
+Added a random number generator to produce *n* digits in a user-specified open range using either a built-in random number generator or your own.  For example,
+```swift
+   struct RG: RandomNumberGenerator {
+      func next() -> UInt64 { UInt64.max }
+   }
+   
+   let x = BigDecimal.random(in: BigDecimal.zero..<BigDecimal.one)
+   XCTAssertEqual(x.description.count, 52) // 50 digits + '0.'
+   
+   // vary the number of digits
+   for n in 1...100 {
+      let x = BigDecimal.random(in: BigDecimal.zero..<BigDecimal.one, decimalPlaces: n)
+      XCTAssertEqual(x.description.count, n+2) // n digits + '0.'
+   }
+   
+   var rg = RG()
+   let y = BigDecimal.random(in: BigDecimal.zero..<BigDecimal.one, using: rg)
+   XCTAssertEqual(y.description, "0.99999999999999999999999999999999999999999999999999")
+```
+
+*BigDecimal*'s functionality falls in the following categories:
 - Arithmetic: addition, subtraction, multiplication, division, remainder and 
   exponentiation
 - Added arbitrary complex decimal number support with the `CBDecimal` type using

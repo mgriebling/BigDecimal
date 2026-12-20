@@ -5,7 +5,7 @@
 //  Created by Mike Griebling on 06.07.2023.
 //
 
-import BigInt
+@preconcurrency import BigInt
 
 /**
  * Calculates sine using the Maclaurin/Taylor series.

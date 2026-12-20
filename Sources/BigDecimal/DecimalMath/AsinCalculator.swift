@@ -5,7 +5,7 @@
 //  Created by Mike Griebling on 06.07.2023.
 //
 
-import BigInt
+@preconcurrency import BigInt
 
 /**
  * Calculates arcsine using the Maclaurin/Taylor series.

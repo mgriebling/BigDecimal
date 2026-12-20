@@ -41,6 +41,24 @@ class TestRandom: XCTestCase {
             }
         }
     }
-
-
+	
+	func test2() throws {
+		
+		struct RG: RandomNumberGenerator {
+			func next() -> UInt64 { UInt64.max }
+		}
+		
+		let x = BigDecimal.random(in: BigDecimal.zero..<BigDecimal.one)
+		XCTAssertEqual(x.description.count, 52) // 50 digits + '0.'
+		
+		// vary the number of digits
+		for n in 1...100 {
+			let x = BigDecimal.random(in: BigDecimal.zero..<BigDecimal.one, decimalPlaces: n)
+			XCTAssertEqual(x.description.count, n+2) // n digits + '0.'
+		}
+		
+		var rg = RG()
+		let y = BigDecimal.random(in: BigDecimal.zero..<BigDecimal.one, using: &rg)
+		XCTAssertEqual(y.description, "0.99999999999999999999999999999999999999999999999999")
+	}
 }

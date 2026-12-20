@@ -6,7 +6,7 @@
 //  Created by Mike Griebling on 07.07.2023.
 //
 
-import BigInt
+@preconcurrency import BigInt
 
 /**
  * Calculates cosine using the Maclaurin/Taylor series.

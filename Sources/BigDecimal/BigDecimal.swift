@@ -1528,3 +1528,71 @@ extension BigDecimal {
     self.init(sign: subject.sign, exponent: exp, significand: sig)
   }
 }
+
+/// MARK: Random Number Generation
+extension BigDecimal {
+
+	/// Generates a uniform random decimal in [0, 1] with `decimalPlaces` digits of precision,
+	/// using a random number generator, `generator`.
+	/// AI created source - verified and modified by M. Griebling
+	public static func randomUnit<G: RandomNumberGenerator>(
+		decimalPlaces: Int,
+		using generator: inout G) -> Self {
+		precondition(decimalPlaces > 0, "Decimal places must be greater than zero")
+		
+		let digitsPerChunk = 19
+		let chunkBase: UInt64 = 10_000_000_000_000_000_000 // 10^19
+		
+		let fullChunks = decimalPlaces / digitsPerChunk
+		let remainderDigits = decimalPlaces % digitsPerChunk
+		
+		var significand = BInt(0)
+		
+		// 1. Generate full 19-digit chunks
+		for _ in 0..<fullChunks {
+			let chunk = UInt64.random(in: 0..<chunkBase, using: &generator)
+			significand = (significand * BInt(chunkBase)) + BInt(chunk)
+		}
+		
+		// 2. Generate any remaining 1–18 digits
+		if remainderDigits > 0 {
+			var remainderBase: UInt64 = 1
+			for _ in 0..<remainderDigits {
+				remainderBase *= 10
+			}
+			let chunk = UInt64.random(in: 0..<remainderBase, using: &generator)
+			significand = (significand * BInt(remainderBase)) + BInt(chunk)
+		}
+		
+		// 3. Construct the decimal: significand * 10^(-decimalPlaces)
+		// Replace with your BigDecimal's unscaled value + exponent initializer
+		return Self(sign: .plus, exponentBitPattern: -decimalPlaces, significandBitPattern: significand)
+		// return Self(significand: significand, exponent: -decimalPlaces)
+	}
+	
+	/// Generates a uniform random decimal in `range` with `decimalPlaces` digits of precision,
+	/// using a random number generator, `generator`.
+	/// AI created source - verified by M. Griebling
+	public static func random<G: RandomNumberGenerator>(
+		in range: Range<Self>,
+		decimalPlaces: Int = 50,
+		using generator: inout G
+	) -> Self {
+		precondition(!range.isEmpty, "Can't get random value with an empty range")
+		
+		let unit = randomUnit(decimalPlaces: decimalPlaces, using: &generator)
+		let span = range.upperBound - range.lowerBound
+		
+		// Note: Multiplication increases scale (decimalPlaces + span.scale).
+		// Round to `decimalPlaces` if your BigDecimal doesn't auto-truncate.
+		return range.lowerBound + (unit * span)
+	}
+	
+	/// Generates a uniform random decimal in `range` with `decimalPlaces` digits of precision,
+	/// using the Swift built-in random number generator.
+	/// AI created source - verified by M. Griebling
+	public static func random(in range: Range<Self>, decimalPlaces: Int = 50) -> Self {
+		var generator = SystemRandomNumberGenerator()
+		return random(in: range, decimalPlaces: decimalPlaces, using: &generator)
+	}
+}
