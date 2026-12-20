@@ -15,13 +15,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-import UInt128
 import BigInt
-
-//extension UInt128 {
-//    public var _high: UInt64 { UInt64(self.components.high) }
-//    public var _low: UInt64  { UInt64(self.components.low) }
-//}
 
 extension FloatingPointSign {
   public var toggle: Sign { self == .minus ? .plus : .minus }

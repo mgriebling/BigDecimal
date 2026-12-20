@@ -14,7 +14,6 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-import UInt128
 import BigInt
 
 /// Implementation of the 128-bit Decimal128 floating-point operations from
@@ -31,10 +30,10 @@ public struct Decimal128 : DecimalType, Codable, Hashable, Sendable {
     
     // Decimal64 characteristics
     static let largestNumber = UInt128("9999999999999999999999999999999999")!
-    static let exponentBias   = 6176
-    static let maxExponent    = 6111
-    static let exponentBits   = 14
-    static let maxDigits      = 34
+    static let exponentBias  = 6176
+    static let maxExponent   = 6111
+    static let exponentBits  = 14
+    static let maxDigits     = 34
     
     public typealias ID = BigDecimal
     public typealias RawSignificand = UInt128

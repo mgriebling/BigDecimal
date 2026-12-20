@@ -6,8 +6,8 @@ import PackageDescription
 let package = Package(
     name: "BigDecimal",
     platforms: [
-        .macOS("13.3"), .iOS("16.4"), .macCatalyst("13.3"), .tvOS("16.4"),
-        .watchOS("27.0")
+        .macOS("15"), .iOS("18"), .macCatalyst("15"), .tvOS("18"),
+        .watchOS("27")
     ],
     products: [
         // Products define the executables and libraries a package produces, and make them visible to other packages.
@@ -19,7 +19,6 @@ let package = Package(
         // Dependencies declare other packages that this package depends on.
         .package(url: "https://github.com/mgriebling/BigInt.git", from: "2.2.0"),
         .package(url: "https://github.com/apple/swift-numerics", from: "1.0.0"),
-        .package(url: "https://github.com/mgriebling/UInt128.git", from: "3.1.5"),
         .package(url: "https://github.com/apple/swift-docc-plugin", from: "1.0.0"),
     ],
     targets: [
@@ -27,8 +26,7 @@ let package = Package(
         // Targets can depend on other targets in this package, and on products in packages this package depends on.
         .target(
             name: "BigDecimal",
-            dependencies: ["BigInt", "UInt128",
-                      .product(name: "Numerics", package: "swift-numerics")],
+            dependencies: ["BigInt", .product(name: "Numerics", package: "swift-numerics")],
             swiftSettings: [
 				.enableExperimentalFeature("StrictConcurrency")
             ]),
