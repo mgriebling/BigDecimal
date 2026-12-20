@@ -1,30 +1,55 @@
-      - name: Build Static DocC Archive
+name: Deploy DocC to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "Sources/**"
+      - "Package.swift"
+      - "Package.resolved"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate DocC static site
         run: |
           swift package --allow-writing-to-directory ./docs \
             generate-documentation --target BigDecimal \
             --disable-indexing \
             --transform-for-static-hosting \
-            --hosting-base-path bigdecimal \
+            --hosting-base-path ${{ github.event.repository.name }} \
             --output-path ./docs
 
-      - name: Create Root Redirect
+      - name: Create root redirect index.html
         run: |
-          cat << 'EOF' > ./docs/index.html
-          <!DOCTYPE html>
-          <html>
-            <head>
-              <meta charset="utf-8" />
-              <meta http-equiv="refresh" content="0; url=documentation/bigdecimal/" />
-              <link rel="canonical" href="documentation/bigdecimal/" />
-              <title>Redirecting to Documentation...</title>
-            </head>
-            <body>
-              <p>If you are not redirected automatically, <a href="documentation/bigdecimal/">click here to view the documentation</a>.</p>
-            </body>
-          </html>
-          EOF
+          echo '<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=documentation/bigdecimal/"></head></html>' > ./docs/index.html
 
-      - name: Upload Pages Artifact
+      - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./docs
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
