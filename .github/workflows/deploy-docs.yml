@@ -1,0 +1,30 @@
+      - name: Build Static DocC Archive
+        run: |
+          swift package --allow-writing-to-directory ./docs \
+            generate-documentation --target BigDecimal \
+            --disable-indexing \
+            --transform-for-static-hosting \
+            --hosting-base-path bigdecimal \
+            --output-path ./docs
+
+      - name: Create Root Redirect
+        run: |
+          cat << 'EOF' > ./docs/index.html
+          <!DOCTYPE html>
+          <html>
+            <head>
+              <meta charset="utf-8" />
+              <meta http-equiv="refresh" content="0; url=documentation/bigdecimal/" />
+              <link rel="canonical" href="documentation/bigdecimal/" />
+              <title>Redirecting to Documentation...</title>
+            </head>
+            <body>
+              <p>If you are not redirected automatically, <a href="documentation/bigdecimal/">click here to view the documentation</a>.</p>
+            </body>
+          </html>
+          EOF
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./docs
