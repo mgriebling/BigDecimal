@@ -3,6 +3,8 @@
 //  BigDecimalTests
 //
 //  Created by Leif Ibsen on 16/05/2021.
+//  Modified by M. Griebling on 20 Dec 2026.
+//  Added random number generator tests.
 //
 
 import XCTest

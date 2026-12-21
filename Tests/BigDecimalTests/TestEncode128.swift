@@ -12,7 +12,6 @@
 
 import XCTest
 @testable import BigDecimal
-import UInt128
 
 final class TestEncode128: XCTestCase {
 
@@ -22,9 +21,7 @@ final class TestEncode128: XCTestCase {
 
     static func U128(_ x: String) -> UInt128 {
         assert(x.count == 32)
-        let mid = x.index(x.startIndex, offsetBy: 16)
-        return UInt128((high:  UInt64(x[x.startIndex ..< mid], radix: 16)!,
-                         low:UInt64(x[mid ..< x.endIndex], radix: 16)!))
+		return UInt128(x, radix: 16)!
     }
 
     struct test {

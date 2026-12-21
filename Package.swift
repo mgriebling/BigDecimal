@@ -6,8 +6,7 @@ import PackageDescription
 let package = Package(
     name: "BigDecimal",
     platforms: [
-        .macOS("15"), .iOS("18"), .macCatalyst("15"), .tvOS("18"),
-        .watchOS("27")
+		.macOS("15.0"), .iOS("18.0"), .macCatalyst("15.0"), .tvOS("18.0"), .watchOS("27.0")
     ],
     products: [
         // Products define the executables and libraries a package produces, and make them visible to other packages.

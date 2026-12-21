@@ -12,7 +12,6 @@
 import XCTest
 @testable import BigDecimal
 import BigInt
-import UInt128
 
 class TestDecimal128Encoding: XCTestCase {
 
@@ -24,12 +23,7 @@ class TestDecimal128Encoding: XCTestCase {
         XCTAssertFalse(BigDecimal.nanFlag)
     }
 
-    func string2UInt128(_ s: String) -> UInt128 {
-        let b = BInt(s, radix: 16)!
-        let lo = b.words[0]
-        let hi = b.words.count == 1 ? 0 : b.words[1]
-        return UInt128((high: UInt64(hi), low: UInt64(lo)))
-    }
+    func string2UInt128(_ s: String) -> UInt128 { UInt128(s, radix: 16)! }
 
     struct test {
 
