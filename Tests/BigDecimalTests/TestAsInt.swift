@@ -33,7 +33,7 @@ final class TestAsInt  {
         }
 
         var description: String {
-            return "\(I.self): \(x) should yield \(int?.description ?? "nil")"
+            "\(I.self): \(x) should yield \(int?.description ?? "nil")"
         }
     }
     

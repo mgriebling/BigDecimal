@@ -2,7 +2,7 @@ import XCTest
 @testable import BigDecimal
 @testable import BigInt
 
-let verbose = true  // set to false to skip test-by-test passes
+let verbose = false  // set to false to skip test-by-test passes
 
 final class Decimal32Tests: XCTestCase {
   
@@ -5471,22 +5471,26 @@ final class Decimal32Tests: XCTestCase {
     // Test encoding for Decimal32 strings and integers
     var testNumber = 0
     
-    func test(_ value: String, result: String) {
-      testNumber += 1
-      let n = Decimal32(stringLiteral: value)
-      var ns = String(n.bitPattern(.dpd), radix: 16, uppercase: true)
-      ns = String(repeating: "0", count: 8-ns.count) + ns
-      print("Test \(testNumber): \"\(value)\" [\(ns)] = \(result.uppercased())")
-            // - \(n.numberClass.description)")
-      XCTAssertEqual(ns, result.uppercased())
-    }
+	  func test(_ value: String, result: String) {
+		  testNumber += 1
+		  let n = Decimal32(stringLiteral: value)
+		  var ns = String(n.bitPattern(.dpd), radix: 16, uppercase: true)
+		  ns = String(repeating: "0", count: 8-ns.count) + ns
+		  if verbose {
+			  print("Test \(testNumber): \"\(value)\" [\(ns)] = \(result.uppercased())")
+			  // - \(n.numberClass.description)")
+		  }
+		  XCTAssertEqual(ns, result.uppercased())
+	  }
     
     func test(_ value: Int, result : String) {
       testNumber += 1
       let n = Decimal32(value)
       let ns = String(n.bitPattern(.dpd), radix: 16, uppercase: true)
-      print("Test \(testNumber): \(value) [\(ns)] = \(result.uppercased())")
-            // - \(n.numberClass.description)")
+		if verbose {
+			print("Test \(testNumber): \(value) [\(ns)] = \(result.uppercased())")
+			// - \(n.numberClass.description)")
+		}
       XCTAssertEqual(ns, result.uppercased())
     }
     
